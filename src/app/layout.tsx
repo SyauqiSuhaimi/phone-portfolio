@@ -1,11 +1,14 @@
 import "./globals.css";
 import type { ReactNode } from "react";
+import type { Metadata } from "next";
 import { Providers } from "@/components/Providers";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-export const metadata = {
-  title: "Syauqi Suhaimi",
-  description: "",
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.syauqisuhaimi.my"),
+  title: "Syauqi Suhaimi | Fullstack Developer",
+  description:
+    "Hi, I'm Syauqi Suhaimi, a fullstack developer based in Malaysia. Explore my projects, skills, and experience.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

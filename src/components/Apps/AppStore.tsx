@@ -3,8 +3,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { useTheme } from "../../context/ThemeContext";
-import projectsData from "../../../data/projects.json"; // Assuming your projects are here
+import { projects as projectsData, type Project } from "../../data/projects";
 import {
   ChevronLeft,
   Share,
@@ -14,17 +15,6 @@ import {
   X,
   LayoutGrid,
 } from "lucide-react";
-
-// Types
-type Project = {
-  id: number;
-  title: string;
-  description: string;
-  tech: string[];
-  image: string;
-  link: string;
-  type: string[];
-};
 
 // --- Sub-components ---
 
@@ -190,6 +180,12 @@ const ProductPage = ({
         >
           OPEN PROJECT
         </a>
+        <Link
+          href={`/projects/${project.slug}`}
+          className="mb-8 block text-center text-sm font-semibold text-blue-600 underline dark:text-blue-400"
+        >
+          Read project details
+        </Link>
 
         {/* Description */}
         <div className="mb-8">
@@ -304,7 +300,7 @@ const AppStore = () => {
     value: string;
   } | null>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const projects = projectsData as Project[];
+  const projects = projectsData;
 
   const filteredProjects = activeFilter
     ? projects.filter((p) =>

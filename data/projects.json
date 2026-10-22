@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "slug": "aoikumo",
     "title": "Aoikumo",
     "description": "Cloud based clinic and aesthetic management system",
     "type": ["SaaS", "Web App", "Mobile App"],
@@ -18,6 +19,7 @@
   },
   {
     "id": 2,
+    "slug": "facility-management-system",
     "title": "Facility Management System",
     "description": "Software solution designed to help organizations efficiently manage and tracks their physical assets and facilities.",
     "type": ["SaaS", "Web App", "Mobile App"],
@@ -34,6 +36,7 @@
   },
   {
     "id": 3,
+    "slug": "patin-tempoyak-kak-zee",
     "title": "Patin Tempoyak Kak Zee",
     "description": "Landing page for a local restaurant in Malaysia, showcasing their menu and services.",
     "type": ["Landing Page"],
@@ -43,6 +46,7 @@
   },
   {
     "id": 4,
+    "slug": "basic-image-editor",
     "title": "Basic Image Editor",
     "description": "100% AI-generated functional image editor.",
     "type": ["Tools", "Web App"],
@@ -52,6 +56,7 @@
   },
   {
     "id": 5,
+    "slug": "needfortrees",
     "title": "NeedForTrees",
     "description": "Built using Vue.js, this responsive website introduces NeedForTrees, a project aimed at raising awareness about deforestation and showcasing cutting-edge NFT technology.",
     "type": ["Landing Page"],
@@ -61,6 +66,7 @@
   },
   {
     "id": 6,
+    "slug": "wise-premium",
     "title": "Wise Premium",
     "description": "Designed using Vue.js and featuring multilingual support in Mandarin and English, this responsive website serves as the gateway to an exclusive club experience.",
     "type": ["Landing Page"],

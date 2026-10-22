@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { CaseStudy, CaseStudyBlock } from "../../../data/caseStudies";
 
@@ -245,6 +246,13 @@ const CaseStudyDetail = ({ study, onBack }: CaseStudyDetailProps) => {
               <span>•</span>
               <span>{study.readTime}</span>
             </div>
+
+            <Link
+              href={`/case-studies/${study.id}`}
+              className="mb-8 inline-block text-sm font-semibold text-blue-600 underline dark:text-blue-400"
+            >
+              Open public case study page
+            </Link>
 
             {/* Render Blocks */}
             {study.content.map((block, idx) => (
