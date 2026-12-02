@@ -62,7 +62,7 @@ const ConfirmDialog = ({
                 className={`p-4 text-sm font-bold hover:bg-black/5 dark:hover:bg-white/5 transition-colors ${
                   type === "danger"
                     ? "text-red-500"
-                    : "text-blue-500 dark:text-blue-400"
+                    : "text-os-accent"
                 }`}
               >
                 {confirmText}

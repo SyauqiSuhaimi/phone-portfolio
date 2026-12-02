@@ -12,7 +12,7 @@ export default {
   			'os-bg': '#000000',
   			'os-text': '#ffffff',
   			'os-text-muted': '#a1a1aa',
-  			'os-accent': '#0a84ff',
+        'os-accent': 'rgb(var(--os-accent, 10 132 255) / <alpha-value>)',
   			'os-danger': '#ff453a',
   			'os-success': '#32d74b',
   			'os-warning': '#ffd60a',

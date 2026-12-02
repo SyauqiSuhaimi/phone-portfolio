@@ -20,7 +20,7 @@ const ControlCenter = ({ onClose }: ControlCenterProps) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="absolute top-0 left-0 w-full h-full bg-black/50 z-[500] flex flex-col items-center pt-10"
+      className="absolute top-0 left-0 w-full h-full bg-black/50 z-[500] flex flex-col items-center overflow-hidden pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[calc(2.5rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
       onClick={onClose}
     >
       <motion.div
@@ -28,12 +28,12 @@ const ControlCenter = ({ onClose }: ControlCenterProps) => {
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: -20, opacity: 0 }}
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
-        className={`w-[90%] backdrop-blur-xl rounded-3xl p-5 flex flex-col gap-4 shadow-2xl transition-colors ${
+        className={`w-full max-w-md min-h-0 max-h-full overflow-y-auto overscroll-contain backdrop-blur-xl rounded-3xl p-5 flex flex-col gap-4 shadow-2xl transition-colors ${
           theme === "dark" ? "bg-gray-900/90" : "bg-white/90"
         }`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="grid grid-cols-4 gap-2.5">
+        <div className="grid shrink-0 grid-cols-4 gap-2.5">
           <div className="aspect-square bg-os-accent rounded-xl flex items-center justify-center text-white cursor-pointer hover:bg-os-accent/90 transition-colors">
             <svg
               width="24"
@@ -111,7 +111,7 @@ const ControlCenter = ({ onClose }: ControlCenterProps) => {
         </div>
 
         <div
-          className={`rounded-xl p-4 flex items-center gap-3 transition-colors ${
+          className={`shrink-0 rounded-xl p-4 flex items-center gap-3 transition-colors ${
             theme === "dark"
               ? "bg-white/10 text-white"
               : "bg-black/5 text-black"

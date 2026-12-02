@@ -29,7 +29,7 @@ const FeaturedCard = ({
     <motion.div
       whileTap={{ scale: 0.98 }}
       onClick={onClick}
-      className="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl mb-8 cursor-pointer group"
+      className="relative mx-auto w-full max-w-3xl aspect-[4/5] sm:aspect-[16/9] rounded-[2rem] overflow-hidden shadow-2xl mb-8 cursor-pointer group"
     >
       <Image
         src={project.image}
@@ -112,7 +112,7 @@ const AppListRow = ({
           ))}
         </div>
       </div>
-      <button className="bg-gray-100 dark:bg-white/10 text-blue-600 dark:text-blue-400 font-bold text-xs py-1.5 px-4 rounded-full uppercase">
+      <button className="bg-gray-100 dark:bg-white/10 text-os-accent font-bold text-xs py-1.5 px-4 rounded-full uppercase">
         Get
       </button>
     </div>
@@ -176,13 +176,13 @@ const ProductPage = ({
           href={project.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="block w-full bg-blue-600 hover:bg-blue-700 active:scale-95 transition-all text-white font-bold text-center py-3.5 rounded-full mb-8 shadow-lg shadow-blue-600/30"
+          className="block w-full bg-os-accent hover:bg-os-accent/90 active:scale-95 transition-all text-white font-bold text-center py-3.5 rounded-full mb-8 shadow-lg shadow-os-accent/30"
         >
           OPEN PROJECT
         </a>
         <Link
           href={`/projects/${project.slug}`}
-          className="mb-8 block text-center text-sm font-semibold text-blue-600 underline dark:text-blue-400"
+          className="mb-8 block text-center text-sm font-semibold text-os-accent underline"
         >
           Read project details
         </Link>
@@ -365,7 +365,7 @@ const AppStore = () => {
                   <h2 className="text-xl font-bold">More to Explore</h2>
                   <button
                     onClick={() => setActiveTab("apps")}
-                    className="text-blue-500 text-sm font-semibold"
+                    className="text-os-accent text-sm font-semibold"
                   >
                     See All
                   </button>
@@ -419,14 +419,14 @@ const AppStore = () => {
                 <div className="animate-in slide-in-from-right-8 duration-300">
                   <button
                     onClick={() => setBrowseView("overview")}
-                    className="flex items-center gap-1 text-blue-500 font-semibold mb-4 -ml-2 hover:bg-blue-500/10 px-2 py-1 rounded-lg transition-colors w-fit"
+                    className="flex items-center gap-1 text-os-accent font-semibold mb-4 -ml-2 hover:bg-os-accent/10 px-2 py-1 rounded-lg transition-colors w-fit"
                   >
                     <ChevronLeft size={20} />
                     Back to Browse
                   </button>
                   <h2 className="text-xl font-bold mb-4">
                     {activeFilter?.type === "stack" ? "Built with " : ""}
-                    <span className="text-blue-500">{activeFilter?.value}</span>
+                    <span className="text-os-accent">{activeFilter?.value}</span>
                   </h2>
                   {filteredProjects.length === 0 ? (
                     <p className="text-gray-500">No projects found.</p>
@@ -452,14 +452,14 @@ const AppStore = () => {
       <div className="absolute bottom-0 left-0 w-full bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border-t border-black/5 dark:border-white/10 flex items-start justify-around py-3 z-30">
         <button
           onClick={() => setActiveTab("today")}
-          className={`flex flex-col items-center gap-1 transition-colors ${activeTab === "today" ? "text-blue-500" : "text-gray-400"}`}
+          className={`flex flex-col items-center gap-1 transition-colors ${activeTab === "today" ? "text-os-accent" : "text-gray-400"}`}
         >
           <Calendar size={24} strokeWidth={activeTab === "today" ? 2.5 : 2} />
           <span className="text-[10px] font-medium">Today</span>
         </button>
         <button
           onClick={() => setActiveTab("apps")}
-          className={`flex flex-col items-center gap-1 transition-colors ${activeTab === "apps" ? "text-blue-500" : "text-gray-400"}`}
+          className={`flex flex-col items-center gap-1 transition-colors ${activeTab === "apps" ? "text-os-accent" : "text-gray-400"}`}
         >
           <div className="relative">
             <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white dark:border-gray-900" />
@@ -486,7 +486,7 @@ const AppStore = () => {
             setActiveTab("browse");
             setBrowseView("overview");
           }}
-          className={`flex flex-col items-center gap-1 transition-colors ${activeTab === "browse" ? "text-blue-500" : "text-gray-400"}`}
+          className={`flex flex-col items-center gap-1 transition-colors ${activeTab === "browse" ? "text-os-accent" : "text-gray-400"}`}
         >
           <LayoutGrid
             size={24}

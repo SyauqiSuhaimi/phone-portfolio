@@ -4,7 +4,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { getSetting, setSetting } from "../lib/db";
 
 const STORAGE_KEY = "wallpaper";
-const DEFAULT_WALLPAPER =
+export const DEFAULT_WALLPAPER =
   "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop";
 
 interface WallpaperContextType {
@@ -23,9 +23,11 @@ export const WallpaperProvider = ({ children }: { children: React.ReactNode }) =
 
   // Load wallpaper on mount
   useEffect(() => {
+    let cancelled = false;
     const loadWallpaper = async () => {
       try {
         const stored = await getSetting(STORAGE_KEY);
+        if (cancelled) return;
         if (stored) {
           // If stored is a Blob (from user upload/photos), create URL
           if (stored instanceof Blob) {
@@ -40,12 +42,19 @@ export const WallpaperProvider = ({ children }: { children: React.ReactNode }) =
       } catch (e) {
         console.error("Failed to load wallpaper:", e);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     loadWallpaper();
+    return () => { cancelled = true; };
   }, []);
+
+  useEffect(() => {
+    return () => {
+      if (wallpaper.startsWith("blob:")) URL.revokeObjectURL(wallpaper);
+    };
+  }, [wallpaper]);
 
   const setWallpaper = async (source: Blob | string) => {
     try {

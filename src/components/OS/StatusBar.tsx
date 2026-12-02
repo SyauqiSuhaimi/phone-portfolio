@@ -8,7 +8,7 @@ const StatusBar = () => {
   const { theme } = useTheme();
 
   return (
-    <div className={`fixed top-0 left-0 w-full h-11 flex justify-between items-center px-5 text-sm font-semibold z-[1000] transition-colors ${theme === 'dark' ? 'text-white' : 'text-black'}`}>
+    <div className={`fixed top-0 left-0 w-full h-[calc(2.75rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] flex justify-between items-center text-sm font-semibold z-[1000] transition-colors ${theme === 'dark' ? 'text-white' : 'text-black'}`}>
       <div className="flex-1">
         <span className="text-sm">{formattedTime}</span>
       </div>

@@ -13,7 +13,7 @@ const BottomNav = ({ onHome, onBack, onOptions }: BottomNavProps) => {
 
   return (
     <div
-      className={`fixed bottom-6 left-1/2 -translate-x-1/2 h-14 backdrop-blur-xl border rounded-full flex items-center justify-center gap-10 px-8 z-[300] shadow-2xl transition-all ${
+      className={`fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 h-14 max-w-[calc(100%-2rem-env(safe-area-inset-left)-env(safe-area-inset-right))] backdrop-blur-xl border rounded-full flex items-center justify-center gap-6 sm:gap-10 px-6 sm:px-8 z-[300] shadow-2xl transition-all ${
         theme === "dark"
           ? "bg-black/40 border-white/10 text-white"
           : "bg-white/60 border-black/5 text-black"

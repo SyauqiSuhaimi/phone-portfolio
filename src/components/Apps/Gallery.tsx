@@ -261,7 +261,7 @@ export const Gallery = () => {
                       }
                     });
                   }}
-                  className="p-3 text-white/80 hover:text-blue-400 transition-colors flex flex-col items-center gap-1 group"
+                  className="p-3 text-white/80 hover:text-os-accent transition-colors flex flex-col items-center gap-1 group"
                 >
                     <Smartphone size={20} className="group-hover:scale-110 transition-transform" />
                     {/* <span className="text-[10px] font-medium">Wallpaper</span> */}

@@ -230,13 +230,13 @@ export default function Wordle() {
       </div>
 
       {/* Keyboard */}
-      <div className="w-full max-w-[500px] mx-auto p-2 pb-6 flex flex-col gap-2">
+      <div className="w-full max-w-[500px] mx-auto px-1 sm:px-2 pt-2 pb-6 flex flex-col gap-2">
         {[
           ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
           ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
           ["ENTER", "Z", "X", "C", "V", "B", "N", "M", "BACKSPACE"],
         ].map((row, i) => (
-          <div key={i} className="flex justify-center gap-1.5">
+          <div key={i} className={`flex self-center gap-1 sm:gap-1.5 ${i === 1 ? "w-[90%]" : "w-full"}`}>
             {row.map((key) => {
               const status = keyStatuses[key];
               let keyClass =
@@ -251,9 +251,11 @@ export default function Wordle() {
               return (
                 <button
                   key={key}
+                  type="button"
+                  aria-label={key === "BACKSPACE" ? "Delete letter" : key === "ENTER" ? "Submit guess" : key}
                   onClick={() => onKeyPress(key)}
-                  className={`${keyClass} font-bold rounded flex items-center justify-center transition-colors active:scale-95 select-none ${
-                    isAction ? "px-3 text-xs sm:text-sm" : "w-8 sm:w-10"
+                  className={`${keyClass} min-w-0 basis-0 font-bold rounded flex items-center justify-center transition-colors active:scale-95 select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
+                    isAction ? "flex-[1.5] text-[10px] sm:text-sm" : "flex-1 text-sm sm:text-base"
                   } h-14`}
                 >
                   {key === "BACKSPACE" ? (

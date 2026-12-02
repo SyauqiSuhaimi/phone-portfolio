@@ -52,7 +52,7 @@ const FolderView = ({ folder, origin, onClose, onAppClick }: FolderViewProps) =>
       transition={{ type: "spring", stiffness: 260, damping: 30 }}
       className="absolute inset-0 z-[180] flex flex-col bg-white/20 backdrop-blur-3xl"
     >
-      <div className="flex items-center justify-between px-5 pt-10 pb-4">
+      <div className="flex shrink-0 items-center justify-between pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-[calc(2.5rem+env(safe-area-inset-top))] pb-4">
         <div>
           <p className="text-xs uppercase tracking-[0.2em] text-white/60">
             Folder
@@ -68,7 +68,7 @@ const FolderView = ({ folder, origin, onClose, onAppClick }: FolderViewProps) =>
         </button>
       </div>
 
-      <div className="flex-1 px-5 pb-10 overflow-y-auto">
+      <div className="flex-1 min-h-0 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pb-[calc(6rem+env(safe-area-inset-bottom))] overflow-y-auto">
         <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
           {apps.map((app) => {
             const AppIcon = app.icon;

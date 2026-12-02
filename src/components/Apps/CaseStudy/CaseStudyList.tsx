@@ -26,7 +26,7 @@ const CaseStudyList = ({ studies, onSelect }: CaseStudyListProps) => {
             onClick={() => onSelect(study.id)}
             className="group cursor-pointer"
           >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl md:aspect-[16/9] shadow-md dark:shadow-none">
+            <div className="relative grid overflow-hidden rounded-2xl shadow-md dark:shadow-none before:col-start-1 before:row-start-1 before:aspect-[4/3] before:content-[''] md:before:aspect-[16/9]">
               <Image
                 src={study.heroImage}
                 alt={study.title}
@@ -37,13 +37,13 @@ const CaseStudyList = ({ studies, onSelect }: CaseStudyListProps) => {
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/10" />
 
-              <div className="absolute inset-x-0 bottom-0 p-4 md:p-5 text-white">
+              <div className="relative col-start-1 row-start-1 self-end min-w-0 break-words p-4 md:p-5 text-white">
                 <div className="inline-flex mb-2 bg-white/20 backdrop-blur px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase">
                   {study.category}
                 </div>
 
                 <div className="flex justify-between items-start gap-2">
-                  <h2 className="text-xl md:text-2xl font-bold leading-tight group-hover:underline underline-offset-4 decoration-white/40">
+                  <h2 className="min-w-0 text-xl md:text-2xl font-bold leading-tight group-hover:underline underline-offset-4 decoration-white/40">
                     {study.title}
                   </h2>
                   <ArrowUpRight
@@ -56,7 +56,7 @@ const CaseStudyList = ({ studies, onSelect }: CaseStudyListProps) => {
                   {study.subtitle}
                 </p>
 
-                <div className="mt-3 flex items-center gap-2 text-[11px] font-medium text-white/75 uppercase tracking-wider">
+                <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-medium text-white/75 uppercase tracking-wider">
                   <span>{study.date}</span>
                   <span>-</span>
                   <span>{study.readTime}</span>

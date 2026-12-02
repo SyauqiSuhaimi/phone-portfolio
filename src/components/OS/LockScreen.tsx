@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { UserRound } from "lucide-react";
-import Link from "next/link";
 import { useClock } from "../../hooks/useClock";
 import { useWallpaper } from "../../context/WallpaperContext";
 
@@ -19,7 +18,7 @@ const LockScreen = ({ onUnlock }: LockScreenProps) => {
       initial={{ opacity: 1 }}
       exit={{ y: '-100%', opacity: 0 }}
       transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
-      className="absolute top-0 left-0 w-full h-full overflow-y-auto bg-cover bg-center flex flex-col items-center justify-between p-6 pt-10 pb-6 sm:p-10 sm:pt-16 sm:pb-10 text-white z-[100] transition-all duration-700"
+      className="absolute top-0 left-0 w-full h-full overflow-y-auto bg-cover bg-center flex flex-col items-center justify-between pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] pt-[calc(2.5rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pl-[max(2.5rem,env(safe-area-inset-left))] sm:pr-[max(2.5rem,env(safe-area-inset-right))] sm:pt-[calc(4rem+env(safe-area-inset-top))] sm:pb-[calc(2.5rem+env(safe-area-inset-bottom))] text-white z-[100] transition-all duration-700"
       style={{
         backgroundImage: type === 'image' ? `url(${wallpaper})` : undefined,
       }}
@@ -55,25 +54,6 @@ const LockScreen = ({ onUnlock }: LockScreenProps) => {
           <p className="mt-1 text-sm leading-snug text-white/90">
             Fullstack Developer based in Malaysia. I build web and app experiences focused on performance and user experience.
           </p>
-          <button
-            type="button"
-            className="mt-3 text-xs font-semibold text-white underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            onClick={(event) => {
-              event.stopPropagation();
-              onUnlock();
-            }}
-          >
-            Explore portfolio
-          </button>
-          <nav
-            aria-label="Portfolio pages"
-            className="mt-3 flex flex-wrap gap-x-4 gap-y-2 border-t border-white/15 pt-3 text-xs font-medium text-white/80"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <Link href="/about" className="hover:text-white hover:underline">About</Link>
-            <Link href="/projects" className="hover:text-white hover:underline">Projects</Link>
-            <Link href="/case-studies" className="hover:text-white hover:underline">Case Studies</Link>
-          </nav>
         </div>
       </div>
 

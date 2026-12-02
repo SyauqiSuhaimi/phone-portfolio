@@ -89,7 +89,7 @@ const SkillsTabs = () => {
               onClick={() => setActiveTab(category.id)}
               className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
                 isActive
-                  ? "bg-white text-black"
+                  ? "bg-os-accent text-white"
                   : theme === "dark"
                   ? "bg-white/10 text-white"
                   : "bg-black/10 text-black"

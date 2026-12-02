@@ -7,7 +7,7 @@ export const WindowPhysicsDemo = () => {
   const [isAppOpen, setIsAppOpen] = useState(false);
 
   return (
-    <div className="w-full h-full bg-slate-100 dark:bg-zinc-950 flex items-center justify-center p-4">
+    <div className="w-full h-[300px] bg-slate-100 dark:bg-zinc-950 flex items-center justify-center p-4">
       <div className="w-full max-w-[320px] h-full max-h-[420px] rounded-[28px] border border-black/10 dark:border-white/10 overflow-hidden shadow-2xl bg-black relative">
         <motion.div
           initial={{ opacity: 0.9 }}

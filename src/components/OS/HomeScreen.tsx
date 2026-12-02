@@ -18,6 +18,8 @@ const HomeScreen = ({ onAppClick }: HomeScreenProps) => {
   const [overlay, setOverlay] = useState<"control" | "search" | null>(null);
   const [screenIndex, setScreenIndex] = useState(0);
   const prevScreenIndex = useRef(0);
+  const homeGridRef = useRef<HTMLDivElement>(null);
+  const homeScrollStart = useRef(0);
   // const [direction, setDirection] = useState(0); // Removing duplicate
   const { wallpaper, type } = useWallpaper();
 
@@ -26,21 +28,26 @@ const HomeScreen = ({ onAppClick }: HomeScreenProps) => {
   };
 
   const handleSwipeDown = () => {
-    if (screenIndex === 0) setOverlay("control");
+    if (screenIndex === 0 && homeScrollStart.current === 0) {
+      setOverlay("control");
+    }
   };
 
   const handleSwipeLeft = () => {
     if (screenIndex < 1) {
-      prevScreenIndex.current = screenIndex;
-      setScreenIndex((prev) => prev + 1);
+      navigateToScreen(screenIndex + 1);
     }
   };
 
   const handleSwipeRight = () => {
     if (screenIndex > -1) {
-      prevScreenIndex.current = screenIndex;
-      setScreenIndex((prev) => prev - 1);
+      navigateToScreen(screenIndex - 1);
     }
+  };
+
+  const navigateToScreen = (index: number) => {
+    prevScreenIndex.current = screenIndex;
+    setScreenIndex(index);
   };
 
   const closeOverlay = () => {
@@ -89,6 +96,12 @@ const HomeScreen = ({ onAppClick }: HomeScreenProps) => {
         backgroundImage: type === 'image' ? `url(${wallpaper})` : undefined,
       }}
       {...swipeHandlers}
+      onTouchStartCapture={() => {
+        homeScrollStart.current = homeGridRef.current?.scrollTop ?? 0;
+      }}
+      onMouseDownCapture={() => {
+        homeScrollStart.current = homeGridRef.current?.scrollTop ?? 0;
+      }}
     >
       {type === 'video' && (
         <video
@@ -102,7 +115,7 @@ const HomeScreen = ({ onAppClick }: HomeScreenProps) => {
       )}
       <StatusBar />
 
-      <div className="flex-1 w-full relative">
+      <div className="flex-1 min-h-0 w-full relative">
         <AnimatePresence initial={false} custom={direction}>
           {screenIndex === 0 && (
             <motion.div
@@ -115,7 +128,10 @@ const HomeScreen = ({ onAppClick }: HomeScreenProps) => {
               transition={pageTransition}
               className="absolute top-0 left-0 w-full h-full flex flex-col"
             >
-              <div className="flex-1 pt-11 flex flex-col justify-start">
+              <div
+                ref={homeGridRef}
+                className="flex-1 min-h-0 overflow-y-auto overscroll-contain pt-[calc(2.75rem+env(safe-area-inset-top))] pb-[calc(8rem+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"
+              >
                 <AppGrid onAppClick={onAppClick} />
               </div>
               {/* <Dock onAppClick={onAppClick} /> */}
@@ -131,7 +147,7 @@ const HomeScreen = ({ onAppClick }: HomeScreenProps) => {
               animate="center"
               exit="exit"
               transition={pageTransition}
-              className="absolute top-0 left-0 w-full h-full flex flex-col pt-16 px-5 pb-5 overflow-y-auto"
+              className="absolute top-0 left-0 w-full h-full flex flex-col pt-[calc(4rem+env(safe-area-inset-top))] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pb-[calc(8rem+env(safe-area-inset-bottom))] overflow-y-auto"
             >
               <CaseStudyApp />
             </motion.div>
@@ -146,7 +162,7 @@ const HomeScreen = ({ onAppClick }: HomeScreenProps) => {
               animate="center"
               exit="exit"
               transition={pageTransition}
-              className="absolute top-0 left-0 w-full h-full flex flex-col pt-16 px-5 pb-5 overflow-y-auto"
+              className="absolute top-0 left-0 w-full h-full flex flex-col pt-[calc(4rem+env(safe-area-inset-top))] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pb-[calc(8rem+env(safe-area-inset-bottom))] overflow-y-auto"
             >
               <Skills />
             </motion.div>
@@ -154,23 +170,30 @@ const HomeScreen = ({ onAppClick }: HomeScreenProps) => {
         </AnimatePresence>
       </div>
 
-      <div className="absolute bottom-[6rem] left-0 w-full flex justify-center gap-2 pointer-events-none z-50">
-        <div
-          className={`w-2 h-2 rounded-full transition-all ${
-            screenIndex === -1 ? "bg-white scale-125" : "bg-white/30"
-          }`}
-        />
-        <div
-          className={`w-2 h-2 rounded-full transition-all ${
-            screenIndex === 0 ? "bg-white scale-125" : "bg-white/30"
-          }`}
-        />
-        <div
-          className={`w-2 h-2 rounded-full transition-all ${
-            screenIndex === 1 ? "bg-white scale-125" : "bg-white/30"
-          }`}
-        />
-      </div>
+      <nav
+        aria-label="Home screens"
+        className="absolute bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-0 w-full flex justify-center gap-1 z-50"
+      >
+        {[
+          { index: -1, label: "Case studies" },
+          { index: 0, label: "Home" },
+          { index: 1, label: "Skills" },
+        ].map(({ index, label }) => (
+          <button
+            key={index}
+            type="button"
+            aria-label={`Show ${label}`}
+            aria-pressed={screenIndex === index}
+            onClick={() => navigateToScreen(index)}
+            className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          >
+            <span
+              aria-hidden="true"
+              className={`h-2 w-2 rounded-full transition-transform ${screenIndex === index ? "bg-os-accent scale-125" : "bg-white/50"}`}
+            />
+          </button>
+        ))}
+      </nav>
 
       <AnimatePresence>
         {overlay === "control" && <ControlCenter onClose={closeOverlay} />}

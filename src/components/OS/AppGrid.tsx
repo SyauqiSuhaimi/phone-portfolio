@@ -10,14 +10,14 @@ type AppGridProps = {
 const AppGrid = ({ onAppClick }: AppGridProps) => {
   const { theme } = useTheme();
   return (
-    <div className="grid grid-cols-4 lg:grid-cols-12 gap-y-5 gap-x-2.5 px-5 w-full mt-5">
-      {apps.map((app) => {
+    <div className="grid grid-cols-3 min-[360px]:grid-cols-4 lg:grid-cols-12 gap-y-5 gap-x-2.5 px-5 w-full mt-5">
+      {apps.filter((app) => app.id !== "games").map((app) => {
         const AppIcon = app.icon;
         return (
           <button
             key={app.id}
             type="button"
-            className="group flex flex-col items-center gap-2 cursor-pointer active:scale-90 active:opacity-80 transition-transform duration-200 "
+            className="group min-w-0 flex flex-col items-center gap-2 cursor-pointer active:scale-90 active:opacity-80 transition-transform duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
             onClick={(event) =>
               onAppClick(app.id, event.currentTarget.getBoundingClientRect())
             }
@@ -59,7 +59,7 @@ const AppGrid = ({ onAppClick }: AppGridProps) => {
                 <AppIcon size={32} strokeWidth={1.5} />
               </div>
             )}
-            <span className={`text-xs ${theme === 'dark' ? 'text-white' : 'text-black'} text-shadow-sm font-medium`}>{app.name}</span>
+            <span className={`max-w-full break-words text-center text-xs ${theme === 'dark' ? 'text-white' : 'text-black'} text-shadow-sm font-medium`}>{app.name}</span>
           </button>
         );
       })}
